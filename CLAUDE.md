@@ -67,6 +67,7 @@ notebooks/kaggle/   # Kaggle'da çalışan ince not defterleri; kodu bu depodan 
 configs/            # her deneyin ayar dosyası
 results/            # deney çıktıları + results/README.md
 docs/               # setup.md ve diğer belgeler
+scripts/            # yardımcı betikler (ör. check_env.py: ortam kontrolü)
 NOTES.md            # haftalık günlük
 ```
 
