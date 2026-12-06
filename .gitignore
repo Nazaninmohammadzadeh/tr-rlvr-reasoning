@@ -1,0 +1,7 @@
+# Python environment (created by uv; see docs/setup.md)
+.venv/
+__pycache__/
+*.pyc
+
+# Notebooks
+.ipynb_checkpoints/

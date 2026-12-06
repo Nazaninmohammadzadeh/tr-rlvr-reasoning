@@ -97,3 +97,4 @@ Sonraki: Aşama 1 — Pilot (21 Aralık 2026 – 3 Ocak 2027): Qwen2.5-0.5B teme
 - 2026-12-06: Bütçe sıfır. Hesaplama dizüstü (8 GB) + Kaggle; TRUBA'ya başvurulacak.
 - 2026-12-06: Kendi GRPO eğitimimiz 0.5B–1.5B ile sınırlı; 7–8B modeller yalnızca hazır temel/RL çiftleri üzerinden değerlendirilir.
 - 2026-12-06: Veri seti iki grup: A (dilden bağımsız, TR+EN paralel) ve B (Türkçeye bağlı, 4 kategori).
+- 2026-12-06: TRUBA başvurusu şimdilik ertelendi; plan dizüstü (8 GB) + Kaggle ile yürür.
