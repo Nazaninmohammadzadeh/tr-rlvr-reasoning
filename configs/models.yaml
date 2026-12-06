@@ -1,0 +1,24 @@
+# Verified base/RL model pairs. Always load with the pinned `revision`
+# (exact Hugging Face commit) so results stay reproducible.
+# Verified 2026-12-06 — see NOTES.md for how each field was checked.
+
+pairs:
+  qwen2.5-0.5b:
+    base:
+      repo: Qwen/Qwen2.5-0.5B
+      revision: 060db6499f32faf8b98477b0a26969ef7d8b9987
+      stored_dtype: bfloat16  # model.safetensors 988 MB
+    rl:
+      repo: hkust-nlp/Qwen-2.5-0.5B-SimpleRL-Zoo
+      revision: e89bce4a3950a6224417f23b57bd66578e27fbed
+      stored_dtype: float32  # model.safetensors 2.52 GB
+    run_dtype: bfloat16  # use the same dtype for both members of a pair
+    rl_training:
+      paper: "SimpleRL-Zoo, arXiv 2503.18892"
+      algorithm: GRPO (zero RL, no SFT)
+      prompt_template: abel  # paper §2.1 + App. B.3; matches dataset prompts
+      data: hkust-nlp/SimpleRL-Zoo-Data/simplelr_abel_level1to4  # "Medium": MATH lv.1-4, 8139 questions
+
+prompt_templates:
+  # SimpleRL-Zoo "simple" prompt (eval code name: "abel"). Raw text, no chat template.
+  abel: "Question:\n{question}\nAnswer:\nLet's think step by step.\n"

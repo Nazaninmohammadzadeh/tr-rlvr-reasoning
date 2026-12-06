@@ -14,3 +14,15 @@
 - **Eklendi:** `.gitignore`, `scripts/check_env.py`, `requirements-laptop.txt`, `docs/setup.md`.
 - **CLAUDE.md:** "Kararlar"a TRUBA erteleme kararı eklendi; "Kısıtlar"daki TRUBA satırı da "başvuru sonra yapılacak" olarak güncellendi.
 - **Sonraki:** Aşama 1 pilotu için GPU belleği ve hız ölçümü (soru başına 16 deneme).
+
+### 2026-12-06 — Depo yapısı + Qwen2.5-0.5B temel/RL çifti
+
+- **Depo yapısı:** CLAUDE.md'deki klasörler oluşturuldu (`data/`, `src/eval|probes|train/`, `notebooks/kaggle/`, `configs/`, `results/README.md`). CLAUDE.md'deki listeye `scripts/` eklendi.
+- **RL modeli doğrulandı:** `hkust-nlp/Qwen-2.5-0.5B-SimpleRL-Zoo` (SimpleRL-Zoo yazarlarının resmî HF hesabı ve GitHub README'si). Mimari temel modelle aynı (Qwen2, 24 katman, sözlük 151.936). Model kartı boş; bilgiler makaleden (arXiv 2503.18892) ve koddan alındı.
+- **İstem biçimi doğrulandı:** 0.5B "simple" istemle eğitilmiş (makale §2.1, Ek B.3) ve aynı istemle değerlendirilmiş (B.5). Metin, eğitim verisinden (`simplelr_abel_level1to4`) birebir okundu: `"Question:\n{soru}\nAnswer:\nLet's think step by step.\n"`. Eğitim verisi "Medium" (MATH 1–4, 8.139 soru); 1.5B ise "Hard" ile eğitilmiş.
+- **İndirildi ve sabitlendi:** iki model tam HF commit'iyle indirildi, SHA-256 doğrulandı. Temel 988 MB (bf16), RL 2.52 GB (float32). Kimlikler ve istem `configs/models.yaml`'da. İkisi de `dtype=bfloat16` ile çalıştırılacak.
+- **Yükleme testi (anekdot, bulgu değil; greedy, 1 soru, EN + TR):** temel model İngilizcede doğru (29) ama durmuyor, kendine yeni "Question:" yazıyor; Türkçede tekrar döngüsüne giriyor. RL modeli İngilizcede doğru (`\boxed{29}`); Türkçe soruyu **İngilizce akıl yürüterek** çözmeye çalışıyor ve yanlış (5) buluyor.
+- **Pilot için teknik not:** temel model için durma dizisi gerekli (ör. `"\nQuestion:"`).
+- **Açık sorular (Burada kararlaştırılacak):**
+  1. Türkçe sorularda istem şablonu İngilizce mi kalsın ("Question/Answer/Let's think step by step"), yoksa Türkçeye mi çevrilsin? H2'yi doğrudan etkiler.
+  2. SimpleRL-Zoo eğitimde bu istemin üstüne sohbet şablonu uyguladı mı? Değerlendirme kodu ham metin kullanıyor; eğitim tarafı doğrulanmadı.
