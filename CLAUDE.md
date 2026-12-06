@@ -25,7 +25,7 @@ Hedef: SCI-E Q1 dergi (bulgu çok güçlüyse Nature Machine Intelligence; deği
 - Bütçe sıfır.
 - **Dizüstü:** Windows + WSL2 (Ubuntu), RTX 4070 Laptop GPU, 8 GB bellek. Kullanım: pilot, veri üretimi, 0.5B–1.5B modellerin değerlendirmesi, 0.5B ile GRPO.
 - **Kaggle:** 2 × T4 (16 GB), haftada yaklaşık 30 GPU saati, oturum başına en fazla 12 saat. Kullanım: 7–8B modellerin değerlendirmesi ve iç analizi, 1.5B ile GRPO.
-- **TRUBA:** başvuru yapılacak; kabul edilirse bu bölüm güncellenecek.
+- **TRUBA:** başvuru sonra yapılacak (şimdilik ertelendi); kabul edilirse bu bölüm güncellenecek.
 - 7–8B modeller tam hassasiyette dizüstüne sığmaz; dizüstünde denenmez.
 - Her uzun iş kayıt noktası (checkpoint) alır ve kaldığı yerden devam edebilir.
 
@@ -97,3 +97,4 @@ Sonraki: Aşama 1 — Pilot (21 Aralık 2026 – 3 Ocak 2027): Qwen2.5-0.5B teme
 - 2026-12-06: Bütçe sıfır. Hesaplama dizüstü (8 GB) + Kaggle; TRUBA'ya başvurulacak.
 - 2026-12-06: Kendi GRPO eğitimimiz 0.5B–1.5B ile sınırlı; 7–8B modeller yalnızca hazır temel/RL çiftleri üzerinden değerlendirilir.
 - 2026-12-06: Veri seti iki grup: A (dilden bağımsız, TR+EN paralel) ve B (Türkçeye bağlı, 4 kategori).
+- 2026-12-06: TRUBA başvurusu şimdilik ertelendi; plan dizüstü (8 GB) + Kaggle ile yürür.
