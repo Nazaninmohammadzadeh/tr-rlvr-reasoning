@@ -25,7 +25,7 @@ Hedef: SCI-E Q1 dergi (bulgu çok güçlüyse Nature Machine Intelligence; deği
 - Bütçe sıfır.
 - **Dizüstü:** Windows + WSL2 (Ubuntu), RTX 4070 Laptop GPU, 8 GB bellek. Kullanım: pilot, veri üretimi, 0.5B–1.5B modellerin değerlendirmesi, 0.5B ile GRPO.
 - **Kaggle:** 2 × T4 (16 GB), haftada yaklaşık 30 GPU saati, oturum başına en fazla 12 saat. Kullanım: 7–8B modellerin değerlendirmesi ve iç analizi, 1.5B ile GRPO.
-- **TRUBA:** başvuru yapılacak; kabul edilirse bu bölüm güncellenecek.
+- **TRUBA:** başvuru sonra yapılacak (şimdilik ertelendi); kabul edilirse bu bölüm güncellenecek.
 - 7–8B modeller tam hassasiyette dizüstüne sığmaz; dizüstünde denenmez.
 - Her uzun iş kayıt noktası (checkpoint) alır ve kaldığı yerden devam edebilir.
 

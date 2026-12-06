@@ -12,5 +12,5 @@
 - **Gözlem 1 (tekrarlanabilirlik):** aynı greedy istem eager ve derlenmiş modda farklı çıktı verdi → deney ayarlarına `enforce_eager` yazılmalı.
 - **Gözlem 2 (anekdot, bulgu değil):** temel 0.5B, `"The capital of Turkey is"` → "Ankara" derken `"Türkiye'nin başkenti"` → eager'da "巴黎" (Çince, Paris), derlenmişte "İstanbul". Pilotta Türkçe başarının çok düşük çıkabileceğine işaret.
 - **Eklendi:** `.gitignore`, `scripts/check_env.py`, `requirements-laptop.txt`, `docs/setup.md`.
-- **CLAUDE.md:** "Kararlar"a TRUBA erteleme kararı eklendi.
+- **CLAUDE.md:** "Kararlar"a TRUBA erteleme kararı eklendi; "Kısıtlar"daki TRUBA satırı da "başvuru sonra yapılacak" olarak güncellendi.
 - **Sonraki:** Aşama 1 pilotu için GPU belleği ve hız ölçümü (soru başına 16 deneme).
