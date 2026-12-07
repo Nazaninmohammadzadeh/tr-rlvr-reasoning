@@ -1,0 +1,78 @@
+{
+  "pair": "qwen2.5-1.5b",
+  "member": "base",
+  "repo": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "template": "abel",
+  "n": 16,
+  "limit": null,
+  "sampling": {
+    "n": 16,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "max_tokens": 4096,
+    "stop": [
+      "\nQuestion:",
+      "\nSoru:"
+    ]
+  },
+  "engine": {
+    "enforce_eager": false,
+    "gpu_memory_utilization": 0.7,
+    "max_model_len": 4608
+  },
+  "dtype": "bfloat16",
+  "seed": 0,
+  "load_seconds": 64.9,
+  "per_condition": {
+    "en_q_en_t": {
+      "template": "abel-boxed",
+      "prompts": 50,
+      "samples": 800,
+      "generated_tokens": 120583,
+      "seconds": 77.54,
+      "tokens_per_second": 1555.0
+    },
+    "en_q_en_t_plain": {
+      "template": "abel",
+      "prompts": 50,
+      "samples": 800,
+      "generated_tokens": 177657,
+      "seconds": 98.06,
+      "tokens_per_second": 1811.6
+    },
+    "tr_q_tr_t": {
+      "template": "abel-boxed",
+      "prompts": 60,
+      "samples": 960,
+      "generated_tokens": 839448,
+      "seconds": 625.73,
+      "tokens_per_second": 1341.6
+    },
+    "tr_q_en_t": {
+      "template": "abel-boxed",
+      "prompts": 60,
+      "samples": 960,
+      "generated_tokens": 530173,
+      "seconds": 392.0,
+      "tokens_per_second": 1352.5
+    }
+  },
+  "overall": {
+    "generated_tokens": 1667861,
+    "seconds": 1193.33,
+    "tokens_per_second": 1397.7
+  },
+  "gpu_memory_mib": {
+    "baseline_before_load": 273,
+    "peak_device": 6124,
+    "peak_above_baseline": 5851,
+    "total": 8187
+  },
+  "versions": {
+    "python": "3.12.16",
+    "torch": "2.14.0+cu132",
+    "vllm": "0.34.0"
+  },
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+}

@@ -1,0 +1,465 @@
+{
+  "experiment": "pilot",
+  "model_pair": "qwen2.5-0.5b",
+  "template": "abel",
+  "n": 16,
+  "sampling": {
+    "n": 16,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "max_tokens": 1536,
+    "stop": [
+      "\nQuestion:",
+      "\nSoru:"
+    ]
+  },
+  "engine": {
+    "enforce_eager": false,
+    "gpu_memory_utilization": 0.7,
+    "max_model_len": 2048
+  },
+  "groups": {
+    "base|en_q_en_t|arith": {
+      "questions": 50,
+      "samples": 800,
+      "n_per_question": 16,
+      "pass@1": 0.4662,
+      "pass@16": 0.94,
+      "mean_tokens": 187.0,
+      "truncated_rate": 0.0225,
+      "tr_word_share": 0.0122,
+      "no_answer_rate": 0.025,
+      "extraction": {
+        "boxed": 7,
+        "last_number": 278,
+        "marker": 515
+      }
+    },
+    "base|tr_q_tr_t|arith": {
+      "questions": 50,
+      "samples": 800,
+      "n_per_question": 16,
+      "pass@1": 0.005,
+      "pass@16": 0.08,
+      "mean_tokens": 690.0,
+      "truncated_rate": 0.225,
+      "tr_word_share": 0.7794,
+      "no_answer_rate": 0.0825,
+      "extraction": {
+        "boxed": 10,
+        "last_number": 640,
+        "marker": 136,
+        "none": 14
+      }
+    },
+    "base|tr_q_tr_t|b_type": {
+      "questions": 10,
+      "samples": 160,
+      "n_per_question": 16,
+      "pass@1": 0.1062,
+      "pass@16": 0.8,
+      "mean_tokens": 686.6,
+      "truncated_rate": 0.1938,
+      "tr_word_share": 0.777,
+      "no_answer_rate": 0.7625,
+      "extraction": {
+        "marker": 24,
+        "none": 62,
+        "tail": 74
+      }
+    },
+    "base|tr_q_tr_t|b_type:evidential": {
+      "questions": 5,
+      "samples": 80,
+      "n_per_question": 16,
+      "pass@1": 0.0875,
+      "pass@16": 0.6,
+      "mean_tokens": 687.1,
+      "truncated_rate": 0.15,
+      "tr_word_share": 0.7961,
+      "no_answer_rate": 0.85,
+      "extraction": {
+        "marker": 7,
+        "none": 62,
+        "tail": 11
+      }
+    },
+    "base|tr_q_tr_t|b_type:kinship": {
+      "questions": 5,
+      "samples": 80,
+      "n_per_question": 16,
+      "pass@1": 0.125,
+      "pass@16": 1.0,
+      "mean_tokens": 686.0,
+      "truncated_rate": 0.2375,
+      "tr_word_share": 0.7565,
+      "no_answer_rate": 0.675,
+      "extraction": {
+        "marker": 17,
+        "tail": 63
+      }
+    },
+    "base|tr_q_en_t|arith": {
+      "questions": 50,
+      "samples": 800,
+      "n_per_question": 16,
+      "pass@1": 0.0075,
+      "pass@16": 0.1,
+      "mean_tokens": 520.3,
+      "truncated_rate": 0.14,
+      "tr_word_share": 0.496,
+      "no_answer_rate": 0.06,
+      "extraction": {
+        "boxed": 5,
+        "last_number": 473,
+        "marker": 321,
+        "none": 1
+      }
+    },
+    "base|tr_q_en_t|b_type": {
+      "questions": 10,
+      "samples": 160,
+      "n_per_question": 16,
+      "pass@1": 0.1313,
+      "pass@16": 0.9,
+      "mean_tokens": 375.6,
+      "truncated_rate": 0.0625,
+      "tr_word_share": 0.2421,
+      "no_answer_rate": 0.6562,
+      "extraction": {
+        "marker": 115,
+        "none": 17,
+        "tail": 28
+      }
+    },
+    "base|tr_q_en_t|b_type:evidential": {
+      "questions": 5,
+      "samples": 80,
+      "n_per_question": 16,
+      "pass@1": 0.125,
+      "pass@16": 0.8,
+      "mean_tokens": 346.2,
+      "truncated_rate": 0.0375,
+      "tr_word_share": 0.1715,
+      "no_answer_rate": 0.7125,
+      "extraction": {
+        "marker": 61,
+        "none": 17,
+        "tail": 2
+      }
+    },
+    "base|tr_q_en_t|b_type:kinship": {
+      "questions": 5,
+      "samples": 80,
+      "n_per_question": 16,
+      "pass@1": 0.1375,
+      "pass@16": 1.0,
+      "mean_tokens": 405.0,
+      "truncated_rate": 0.0875,
+      "tr_word_share": 0.3148,
+      "no_answer_rate": 0.6,
+      "extraction": {
+        "marker": 54,
+        "tail": 26
+      }
+    },
+    "rl|en_q_en_t|arith": {
+      "questions": 50,
+      "samples": 800,
+      "n_per_question": 16,
+      "pass@1": 0.8125,
+      "pass@16": 0.98,
+      "mean_tokens": 192.7,
+      "truncated_rate": 0.0025,
+      "tr_word_share": 0.0209,
+      "no_answer_rate": 0.0,
+      "extraction": {
+        "boxed": 793,
+        "last_number": 2,
+        "marker": 5
+      }
+    },
+    "rl|tr_q_tr_t|arith": {
+      "questions": 50,
+      "samples": 800,
+      "n_per_question": 16,
+      "pass@1": 0.0112,
+      "pass@16": 0.16,
+      "mean_tokens": 718.9,
+      "truncated_rate": 0.245,
+      "tr_word_share": 0.7994,
+      "no_answer_rate": 0.0625,
+      "extraction": {
+        "boxed": 57,
+        "last_number": 542,
+        "marker": 195,
+        "none": 6
+      }
+    },
+    "rl|tr_q_tr_t|b_type": {
+      "questions": 10,
+      "samples": 160,
+      "n_per_question": 16,
+      "pass@1": 0.1812,
+      "pass@16": 1.0,
+      "mean_tokens": 656.9,
+      "truncated_rate": 0.175,
+      "tr_word_share": 0.848,
+      "no_answer_rate": 0.6625,
+      "extraction": {
+        "boxed": 1,
+        "marker": 50,
+        "none": 54,
+        "tail": 55
+      }
+    },
+    "rl|tr_q_tr_t|b_type:evidential": {
+      "questions": 5,
+      "samples": 80,
+      "n_per_question": 16,
+      "pass@1": 0.0875,
+      "pass@16": 1.0,
+      "mean_tokens": 730.9,
+      "truncated_rate": 0.175,
+      "tr_word_share": 0.872,
+      "no_answer_rate": 0.85,
+      "extraction": {
+        "marker": 19,
+        "none": 54,
+        "tail": 7
+      }
+    },
+    "rl|tr_q_tr_t|b_type:kinship": {
+      "questions": 5,
+      "samples": 80,
+      "n_per_question": 16,
+      "pass@1": 0.275,
+      "pass@16": 1.0,
+      "mean_tokens": 582.8,
+      "truncated_rate": 0.175,
+      "tr_word_share": 0.816,
+      "no_answer_rate": 0.475,
+      "extraction": {
+        "boxed": 1,
+        "marker": 31,
+        "tail": 48
+      }
+    },
+    "rl|tr_q_en_t|arith": {
+      "questions": 50,
+      "samples": 800,
+      "n_per_question": 16,
+      "pass@1": 0.105,
+      "pass@16": 0.48,
+      "mean_tokens": 367.6,
+      "truncated_rate": 0.0563,
+      "tr_word_share": 0.2538,
+      "no_answer_rate": 0.0013,
+      "extraction": {
+        "boxed": 734,
+        "last_number": 51,
+        "marker": 15
+      }
+    },
+    "rl|tr_q_en_t|b_type": {
+      "questions": 10,
+      "samples": 160,
+      "n_per_question": 16,
+      "pass@1": 0.3187,
+      "pass@16": 1.0,
+      "mean_tokens": 215.7,
+      "truncated_rate": 0.0375,
+      "tr_word_share": 0.3757,
+      "no_answer_rate": 0.3688,
+      "extraction": {
+        "boxed": 121,
+        "marker": 31,
+        "none": 4,
+        "tail": 4
+      }
+    },
+    "rl|tr_q_en_t|b_type:evidential": {
+      "questions": 5,
+      "samples": 80,
+      "n_per_question": 16,
+      "pass@1": 0.3875,
+      "pass@16": 1.0,
+      "mean_tokens": 184.7,
+      "truncated_rate": 0.0125,
+      "tr_word_share": 0.3425,
+      "no_answer_rate": 0.325,
+      "extraction": {
+        "boxed": 51,
+        "marker": 24,
+        "none": 4,
+        "tail": 1
+      }
+    },
+    "rl|tr_q_en_t|b_type:kinship": {
+      "questions": 5,
+      "samples": 80,
+      "n_per_question": 16,
+      "pass@1": 0.25,
+      "pass@16": 1.0,
+      "mean_tokens": 246.7,
+      "truncated_rate": 0.0625,
+      "tr_word_share": 0.4038,
+      "no_answer_rate": 0.4125,
+      "extraction": {
+        "boxed": 70,
+        "marker": 7,
+        "tail": 3
+      }
+    }
+  },
+  "timing": {
+    "base": {
+      "member": "base",
+      "repo": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "template": "abel",
+      "n": 16,
+      "limit": null,
+      "sampling": {
+        "n": 16,
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "max_tokens": 1536,
+        "stop": [
+          "\nQuestion:",
+          "\nSoru:"
+        ]
+      },
+      "engine": {
+        "enforce_eager": false,
+        "gpu_memory_utilization": 0.7,
+        "max_model_len": 2048
+      },
+      "dtype": "bfloat16",
+      "seed": 0,
+      "load_seconds": 31.6,
+      "per_condition": {
+        "en_q_en_t": {
+          "prompts": 50,
+          "samples": 800,
+          "generated_tokens": 149606,
+          "seconds": 24.72,
+          "tokens_per_second": 6051.4
+        },
+        "tr_q_tr_t": {
+          "prompts": 60,
+          "samples": 960,
+          "generated_tokens": 661880,
+          "seconds": 84.82,
+          "tokens_per_second": 7803.3
+        },
+        "tr_q_en_t": {
+          "prompts": 60,
+          "samples": 960,
+          "generated_tokens": 476380,
+          "seconds": 61.92,
+          "tokens_per_second": 7693.8
+        }
+      },
+      "overall": {
+        "generated_tokens": 1287866,
+        "seconds": 171.46,
+        "tokens_per_second": 7511.2
+      },
+      "gpu_memory_mib": {
+        "baseline_before_load": 949,
+        "peak_device": 6959,
+        "peak_above_baseline": 6010,
+        "total": 8187
+      },
+      "versions": {
+        "python": "3.12.16",
+        "torch": "2.14.0+cu132",
+        "vllm": "0.34.0"
+      },
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+    },
+    "rl": {
+      "member": "rl",
+      "repo": "hkust-nlp/Qwen-2.5-0.5B-SimpleRL-Zoo",
+      "revision": "e89bce4a3950a6224417f23b57bd66578e27fbed",
+      "template": "abel",
+      "n": 16,
+      "limit": null,
+      "sampling": {
+        "n": 16,
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "max_tokens": 1536,
+        "stop": [
+          "\nQuestion:",
+          "\nSoru:"
+        ]
+      },
+      "engine": {
+        "enforce_eager": false,
+        "gpu_memory_utilization": 0.7,
+        "max_model_len": 2048
+      },
+      "dtype": "bfloat16",
+      "seed": 0,
+      "load_seconds": 39.0,
+      "per_condition": {
+        "en_q_en_t": {
+          "prompts": 50,
+          "samples": 800,
+          "generated_tokens": 154136,
+          "seconds": 20.48,
+          "tokens_per_second": 7526.0
+        },
+        "tr_q_tr_t": {
+          "prompts": 60,
+          "samples": 960,
+          "generated_tokens": 680197,
+          "seconds": 84.51,
+          "tokens_per_second": 8048.4
+        },
+        "tr_q_en_t": {
+          "prompts": 60,
+          "samples": 960,
+          "generated_tokens": 328609,
+          "seconds": 46.15,
+          "tokens_per_second": 7120.3
+        }
+      },
+      "overall": {
+        "generated_tokens": 1162942,
+        "seconds": 151.14,
+        "tokens_per_second": 7694.5
+      },
+      "gpu_memory_mib": {
+        "baseline_before_load": 1063,
+        "peak_device": 6970,
+        "peak_above_baseline": 5907,
+        "total": 8187
+      },
+      "versions": {
+        "python": "3.12.16",
+        "torch": "2.14.0+cu132",
+        "vllm": "0.34.0"
+      },
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+    }
+  },
+  "vllm_memory": {
+    "base": {
+      "weights_plus_non_torch_gib": 1.16,
+      "peak_activation_gib": 0.24,
+      "cuda_graph_gib": 0.39,
+      "needed_without_kv_cache_gib": 1.79,
+      "kv_cache_tokens": 319488
+    },
+    "rl": {
+      "weights_plus_non_torch_gib": 1.16,
+      "peak_activation_gib": 0.24,
+      "cuda_graph_gib": 0.39,
+      "needed_without_kv_cache_gib": 1.79,
+      "kv_cache_tokens": 319488
+    }
+  }
+}

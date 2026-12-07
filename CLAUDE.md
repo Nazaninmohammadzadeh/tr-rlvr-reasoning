@@ -60,6 +60,7 @@ Hedef: SCI-E Q1 dergi (bulgu çok güçlüyse Nature Machine Intelligence; deği
 ```
 data/generators/    # soru üreticileri (A ve B grupları)
 data/releases/      # dondurulmuş veri sürümleri
+data/pilot/         # PILOT soruları (geçici üretici; makalede kullanılmaz)
 src/eval/           # örnekleme (vLLM), pass@k, cevap kontrolcüsü
 src/probes/         # logit lens, tuned lens, GMM
 src/train/          # GRPO (Unsloth / TRL)
@@ -68,6 +69,7 @@ configs/            # her deneyin ayar dosyası
 results/            # deney çıktıları + results/README.md
 docs/               # setup.md ve diğer belgeler
 scripts/            # yardımcı betikler (ör. check_env.py: ortam kontrolü)
+tests/              # birim testleri (python -m pytest tests)
 NOTES.md            # haftalık günlük
 ```
 
@@ -99,3 +101,9 @@ Sonraki: Aşama 1 — Pilot (21 Aralık 2026 – 3 Ocak 2027): Qwen2.5-0.5B teme
 - 2026-12-06: Kendi GRPO eğitimimiz 0.5B–1.5B ile sınırlı; 7–8B modeller yalnızca hazır temel/RL çiftleri üzerinden değerlendirilir.
 - 2026-12-06: Veri seti iki grup: A (dilden bağımsız, TR+EN paralel) ve B (Türkçeye bağlı, 4 kategori).
 - 2026-12-06: TRUBA başvurusu şimdilik ertelendi; plan dizüstü (8 GB) + Kaggle ile yürür.
+- 2026-12-06: İstem şablonu sorunun dilinde olacak (TR soru → TR şablon); her modelin eğitim şablonu doğrulanıp çevrilecek; \boxed{} korunacak. TR soru + EN şablon bir ek analiz olarak denenecek.
+- 2026-12-06: Pilot, geçici bir üreticiyle (data/pilot/, makalede kullanılmaz) yapılacak; Aşama 2 beklenmeyecek.
+- 2026-12-07: Pilot (0.5B, abel): İngilizce aritmetik pass@1 temel %46,6 → RL %81,2; Türkçe şablonla %0,5 → %1,1. Türkçe sonuçlar ölçüm hatası açısından kontrol edilecek (durdurma dizisi, cevap çıkarıcı, 4096 token).
+- 2026-12-07: Şablon dili bir deney faktörü: Türkçe sorular hem TR hem EN şablonla çalıştırılacak.
+- 2026-12-07: Tüm şablonlara "son cevabı \boxed{} içine yaz" satırı eklenecek (RL modelini bozmadığı kontrol edilerek); B grubu küme cevaplı olacak.
+- 2026-12-07: 1.5B, Türkçede taban üstündeyse ana GRPO modeli olacak.

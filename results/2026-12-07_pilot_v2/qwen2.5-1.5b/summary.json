@@ -1,0 +1,1736 @@
+{
+  "experiment": "pilot_v2",
+  "model_pair": "qwen2.5-1.5b",
+  "template": "abel",
+  "conditions": {
+    "en_q_en_t": {
+      "question_lang": "en",
+      "template_lang": "en",
+      "variant": "boxed",
+      "sets": [
+        "arith"
+      ]
+    },
+    "en_q_en_t_plain": {
+      "question_lang": "en",
+      "template_lang": "en",
+      "variant": "plain",
+      "sets": [
+        "arith"
+      ]
+    },
+    "tr_q_tr_t": {
+      "question_lang": "tr",
+      "template_lang": "tr",
+      "variant": "boxed",
+      "sets": [
+        "arith",
+        "b_type"
+      ]
+    },
+    "tr_q_en_t": {
+      "question_lang": "tr",
+      "template_lang": "en",
+      "variant": "boxed",
+      "sets": [
+        "arith",
+        "b_type"
+      ]
+    }
+  },
+  "chance_threshold": 0.01,
+  "n": 16,
+  "sampling": {
+    "n": 16,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "max_tokens": 4096,
+    "stop": [
+      "\nQuestion:",
+      "\nSoru:"
+    ]
+  },
+  "engine": {
+    "enforce_eager": false,
+    "gpu_memory_utilization": 0.7,
+    "max_model_len": 4608
+  },
+  "groups": {
+    "base|en_q_en_t|arith": {
+      "questions": 50,
+      "samples": 800,
+      "n_per_question": 16,
+      "accuracy": 0.68,
+      "outcomes": {
+        "correct": 0.68,
+        "wrong": 0.315,
+        "noans_truncated": 0.0013,
+        "noans_complete": 0.0037
+      },
+      "low_chance": {
+        "questions": 50,
+        "pass@1": 0.68,
+        "pass@2": 0.8743,
+        "pass@4": 0.9708,
+        "pass@8": 0.9974,
+        "pass@16": 1.0
+      },
+      "mean_tokens": 150.7,
+      "truncated_rate": 0.0013,
+      "tr_word_share": 0.0191,
+      "extraction": {
+        "boxed": 427,
+        "last_number": 42,
+        "marker": 327,
+        "none": 4
+      },
+      "correct_by_method": {
+        "boxed": 280,
+        "last_number": 29,
+        "marker": 235
+      },
+      "stop": {
+        "\nQuestion:": 40,
+        "eos": 759,
+        "length": 1
+      }
+    },
+    "base|en_q_en_t_plain|arith": {
+      "questions": 50,
+      "samples": 800,
+      "n_per_question": 16,
+      "accuracy": 0.6775,
+      "outcomes": {
+        "correct": 0.6775,
+        "wrong": 0.315,
+        "noans_truncated": 0.0075,
+        "noans_complete": 0.0
+      },
+      "low_chance": {
+        "questions": 50,
+        "pass@1": 0.6775,
+        "pass@2": 0.875,
+        "pass@4": 0.9716,
+        "pass@8": 0.9969,
+        "pass@16": 1.0
+      },
+      "mean_tokens": 222.1,
+      "truncated_rate": 0.015,
+      "tr_word_share": 0.0229,
+      "extraction": {
+        "boxed": 10,
+        "last_number": 183,
+        "marker": 601,
+        "none": 6
+      },
+      "correct_by_method": {
+        "boxed": 6,
+        "last_number": 120,
+        "marker": 416
+      },
+      "stop": {
+        "\nQuestion:": 89,
+        "eos": 699,
+        "length": 12
+      }
+    },
+    "base|tr_q_tr_t|arith": {
+      "questions": 50,
+      "samples": 800,
+      "n_per_question": 16,
+      "accuracy": 0.0437,
+      "outcomes": {
+        "correct": 0.0437,
+        "wrong": 0.895,
+        "noans_truncated": 0.0587,
+        "noans_complete": 0.0025
+      },
+      "low_chance": {
+        "questions": 50,
+        "pass@1": 0.0437,
+        "pass@2": 0.0848,
+        "pass@4": 0.1594,
+        "pass@8": 0.2813,
+        "pass@16": 0.44
+      },
+      "mean_tokens": 852.5,
+      "truncated_rate": 0.1013,
+      "tr_word_share": 0.8323,
+      "extraction": {
+        "boxed": 111,
+        "last_number": 385,
+        "marker": 255,
+        "none": 49
+      },
+      "correct_by_method": {
+        "boxed": 7,
+        "last_number": 15,
+        "marker": 13
+      },
+      "stop": {
+        "\nQuestion:": 6,
+        "\nSoru:": 43,
+        "eos": 670,
+        "length": 81
+      }
+    },
+    "base|tr_q_tr_t|b_type": {
+      "questions": 10,
+      "samples": 160,
+      "n_per_question": 16,
+      "accuracy": 0.0,
+      "outcomes": {
+        "correct": 0.0,
+        "wrong": 0.3438,
+        "noans_truncated": 0.1062,
+        "noans_complete": 0.55
+      },
+      "low_chance": {
+        "questions": 4,
+        "pass@1": 0.0,
+        "pass@2": 0.0,
+        "pass@4": 0.0,
+        "pass@8": 0.0,
+        "pass@16": 0.0
+      },
+      "high_chance": {
+        "questions": 6,
+        "accuracy": 0.0,
+        "chance": 0.0298,
+        "chance_corrected": -0.0311
+      },
+      "mean_tokens": 984.3,
+      "truncated_rate": 0.1375,
+      "tr_word_share": 0.8329,
+      "extraction": {
+        "boxed": 36,
+        "marker": 19,
+        "none": 105
+      },
+      "correct_by_method": {},
+      "stop": {
+        "\nQuestion:": 2,
+        "\nSoru:": 7,
+        "eos": 129,
+        "length": 22
+      }
+    },
+    "base|tr_q_tr_t|b_type:evidential": {
+      "questions": 5,
+      "samples": 80,
+      "n_per_question": 16,
+      "accuracy": 0.0,
+      "outcomes": {
+        "correct": 0.0,
+        "wrong": 0.4,
+        "noans_truncated": 0.075,
+        "noans_complete": 0.525
+      },
+      "low_chance": {
+        "questions": 2,
+        "pass@1": 0.0,
+        "pass@2": 0.0,
+        "pass@4": 0.0,
+        "pass@8": 0.0,
+        "pass@16": 0.0
+      },
+      "high_chance": {
+        "questions": 3,
+        "accuracy": 0.0,
+        "chance": 0.0268,
+        "chance_corrected": -0.0276
+      },
+      "mean_tokens": 847.8,
+      "truncated_rate": 0.1,
+      "tr_word_share": 0.8926,
+      "extraction": {
+        "boxed": 19,
+        "marker": 13,
+        "none": 48
+      },
+      "correct_by_method": {},
+      "stop": {
+        "\nQuestion:": 1,
+        "\nSoru:": 2,
+        "eos": 69,
+        "length": 8
+      }
+    },
+    "base|tr_q_tr_t|b_type:kinship": {
+      "questions": 5,
+      "samples": 80,
+      "n_per_question": 16,
+      "accuracy": 0.0,
+      "outcomes": {
+        "correct": 0.0,
+        "wrong": 0.2875,
+        "noans_truncated": 0.1375,
+        "noans_complete": 0.575
+      },
+      "low_chance": {
+        "questions": 2,
+        "pass@1": 0.0,
+        "pass@2": 0.0,
+        "pass@4": 0.0,
+        "pass@8": 0.0,
+        "pass@16": 0.0
+      },
+      "high_chance": {
+        "questions": 3,
+        "accuracy": 0.0,
+        "chance": 0.0328,
+        "chance_corrected": -0.0346
+      },
+      "mean_tokens": 1120.8,
+      "truncated_rate": 0.175,
+      "tr_word_share": 0.7921,
+      "extraction": {
+        "boxed": 17,
+        "marker": 6,
+        "none": 57
+      },
+      "correct_by_method": {},
+      "stop": {
+        "\nQuestion:": 1,
+        "\nSoru:": 5,
+        "eos": 60,
+        "length": 14
+      }
+    },
+    "base|tr_q_en_t|arith": {
+      "questions": 50,
+      "samples": 800,
+      "n_per_question": 16,
+      "accuracy": 0.0775,
+      "outcomes": {
+        "correct": 0.0775,
+        "wrong": 0.8625,
+        "noans_truncated": 0.0437,
+        "noans_complete": 0.0163
+      },
+      "low_chance": {
+        "questions": 50,
+        "pass@1": 0.0775,
+        "pass@2": 0.1478,
+        "pass@4": 0.2691,
+        "pass@8": 0.4478,
+        "pass@16": 0.64
+      },
+      "mean_tokens": 541.2,
+      "truncated_rate": 0.065,
+      "tr_word_share": 0.5367,
+      "extraction": {
+        "boxed": 322,
+        "last_number": 252,
+        "marker": 178,
+        "none": 48
+      },
+      "correct_by_method": {
+        "boxed": 46,
+        "last_number": 7,
+        "marker": 9
+      },
+      "stop": {
+        "\nQuestion:": 34,
+        "\nSoru:": 4,
+        "eos": 710,
+        "length": 52
+      }
+    },
+    "base|tr_q_en_t|b_type": {
+      "questions": 10,
+      "samples": 160,
+      "n_per_question": 16,
+      "accuracy": 0.0063,
+      "outcomes": {
+        "correct": 0.0063,
+        "wrong": 0.5938,
+        "noans_truncated": 0.05,
+        "noans_complete": 0.35
+      },
+      "low_chance": {
+        "questions": 4,
+        "pass@1": 0.0,
+        "pass@2": 0.0,
+        "pass@4": 0.0,
+        "pass@8": 0.0,
+        "pass@16": 0.0
+      },
+      "high_chance": {
+        "questions": 6,
+        "accuracy": 0.0104,
+        "chance": 0.0298,
+        "chance_corrected": -0.0199
+      },
+      "mean_tokens": 607.4,
+      "truncated_rate": 0.075,
+      "tr_word_share": 0.4148,
+      "extraction": {
+        "boxed": 68,
+        "marker": 28,
+        "none": 64
+      },
+      "correct_by_method": {
+        "marker": 1
+      },
+      "stop": {
+        "\nQuestion:": 5,
+        "eos": 143,
+        "length": 12
+      }
+    },
+    "base|tr_q_en_t|b_type:evidential": {
+      "questions": 5,
+      "samples": 80,
+      "n_per_question": 16,
+      "accuracy": 0.0,
+      "outcomes": {
+        "correct": 0.0,
+        "wrong": 0.55,
+        "noans_truncated": 0.0375,
+        "noans_complete": 0.4125
+      },
+      "low_chance": {
+        "questions": 2,
+        "pass@1": 0.0,
+        "pass@2": 0.0,
+        "pass@4": 0.0,
+        "pass@8": 0.0,
+        "pass@16": 0.0
+      },
+      "high_chance": {
+        "questions": 3,
+        "accuracy": 0.0,
+        "chance": 0.0268,
+        "chance_corrected": -0.0276
+      },
+      "mean_tokens": 582.7,
+      "truncated_rate": 0.0625,
+      "tr_word_share": 0.5986,
+      "extraction": {
+        "boxed": 31,
+        "marker": 13,
+        "none": 36
+      },
+      "correct_by_method": {},
+      "stop": {
+        "\nQuestion:": 2,
+        "eos": 73,
+        "length": 5
+      }
+    },
+    "base|tr_q_en_t|b_type:kinship": {
+      "questions": 5,
+      "samples": 80,
+      "n_per_question": 16,
+      "accuracy": 0.0125,
+      "outcomes": {
+        "correct": 0.0125,
+        "wrong": 0.6375,
+        "noans_truncated": 0.0625,
+        "noans_complete": 0.2875
+      },
+      "low_chance": {
+        "questions": 2,
+        "pass@1": 0.0,
+        "pass@2": 0.0,
+        "pass@4": 0.0,
+        "pass@8": 0.0,
+        "pass@16": 0.0
+      },
+      "high_chance": {
+        "questions": 3,
+        "accuracy": 0.0208,
+        "chance": 0.0328,
+        "chance_corrected": -0.0122
+      },
+      "mean_tokens": 632.2,
+      "truncated_rate": 0.0875,
+      "tr_word_share": 0.2826,
+      "extraction": {
+        "boxed": 37,
+        "marker": 15,
+        "none": 28
+      },
+      "correct_by_method": {
+        "marker": 1
+      },
+      "stop": {
+        "\nQuestion:": 3,
+        "eos": 70,
+        "length": 7
+      }
+    },
+    "rl|en_q_en_t|arith": {
+      "questions": 50,
+      "samples": 800,
+      "n_per_question": 16,
+      "accuracy": 0.9675,
+      "outcomes": {
+        "correct": 0.9675,
+        "wrong": 0.0325,
+        "noans_truncated": 0.0,
+        "noans_complete": 0.0
+      },
+      "low_chance": {
+        "questions": 50,
+        "pass@1": 0.9675,
+        "pass@2": 0.992,
+        "pass@4": 0.9994,
+        "pass@8": 1.0,
+        "pass@16": 1.0
+      },
+      "mean_tokens": 230.1,
+      "truncated_rate": 0.0013,
+      "tr_word_share": 0.0142,
+      "extraction": {
+        "boxed": 798,
+        "marker": 2
+      },
+      "correct_by_method": {
+        "boxed": 772,
+        "marker": 2
+      },
+      "stop": {
+        "\nQuestion:": 5,
+        "eos(151643)": 794,
+        "length": 1
+      }
+    },
+    "rl|en_q_en_t_plain|arith": {
+      "questions": 50,
+      "samples": 800,
+      "n_per_question": 16,
+      "accuracy": 0.9625,
+      "outcomes": {
+        "correct": 0.9625,
+        "wrong": 0.0375,
+        "noans_truncated": 0.0,
+        "noans_complete": 0.0
+      },
+      "low_chance": {
+        "questions": 50,
+        "pass@1": 0.9625,
+        "pass@2": 0.9855,
+        "pass@4": 0.9945,
+        "pass@8": 0.9992,
+        "pass@16": 1.0
+      },
+      "mean_tokens": 232.3,
+      "truncated_rate": 0.0,
+      "tr_word_share": 0.0148,
+      "extraction": {
+        "boxed": 775,
+        "last_number": 7,
+        "marker": 18
+      },
+      "correct_by_method": {
+        "boxed": 745,
+        "last_number": 7,
+        "marker": 18
+      },
+      "stop": {
+        "\nQuestion:": 28,
+        "eos(151643)": 772
+      }
+    },
+    "rl|tr_q_tr_t|arith": {
+      "questions": 50,
+      "samples": 800,
+      "n_per_question": 16,
+      "accuracy": 0.1412,
+      "outcomes": {
+        "correct": 0.1412,
+        "wrong": 0.8063,
+        "noans_truncated": 0.0512,
+        "noans_complete": 0.0013
+      },
+      "low_chance": {
+        "questions": 50,
+        "pass@1": 0.1412,
+        "pass@2": 0.2605,
+        "pass@4": 0.445,
+        "pass@8": 0.6639,
+        "pass@16": 0.82
+      },
+      "mean_tokens": 838.0,
+      "truncated_rate": 0.095,
+      "tr_word_share": 0.8472,
+      "extraction": {
+        "boxed": 300,
+        "last_number": 237,
+        "marker": 221,
+        "none": 42
+      },
+      "correct_by_method": {
+        "boxed": 60,
+        "last_number": 27,
+        "marker": 26
+      },
+      "stop": {
+        "\nQuestion:": 4,
+        "\nSoru:": 36,
+        "eos(151643)": 684,
+        "length": 76
+      }
+    },
+    "rl|tr_q_tr_t|b_type": {
+      "questions": 10,
+      "samples": 160,
+      "n_per_question": 16,
+      "accuracy": 0.0,
+      "outcomes": {
+        "correct": 0.0,
+        "wrong": 0.6188,
+        "noans_truncated": 0.05,
+        "noans_complete": 0.3312
+      },
+      "low_chance": {
+        "questions": 4,
+        "pass@1": 0.0,
+        "pass@2": 0.0,
+        "pass@4": 0.0,
+        "pass@8": 0.0,
+        "pass@16": 0.0
+      },
+      "high_chance": {
+        "questions": 6,
+        "accuracy": 0.0,
+        "chance": 0.0298,
+        "chance_corrected": -0.0311
+      },
+      "mean_tokens": 715.0,
+      "truncated_rate": 0.0875,
+      "tr_word_share": 0.8517,
+      "extraction": {
+        "boxed": 77,
+        "marker": 22,
+        "none": 61
+      },
+      "correct_by_method": {},
+      "stop": {
+        "\nQuestion:": 2,
+        "\nSoru:": 8,
+        "eos(151643)": 136,
+        "length": 14
+      }
+    },
+    "rl|tr_q_tr_t|b_type:evidential": {
+      "questions": 5,
+      "samples": 80,
+      "n_per_question": 16,
+      "accuracy": 0.0,
+      "outcomes": {
+        "correct": 0.0,
+        "wrong": 0.7125,
+        "noans_truncated": 0.0,
+        "noans_complete": 0.2875
+      },
+      "low_chance": {
+        "questions": 2,
+        "pass@1": 0.0,
+        "pass@2": 0.0,
+        "pass@4": 0.0,
+        "pass@8": 0.0,
+        "pass@16": 0.0
+      },
+      "high_chance": {
+        "questions": 3,
+        "accuracy": 0.0,
+        "chance": 0.0268,
+        "chance_corrected": -0.0276
+      },
+      "mean_tokens": 533.6,
+      "truncated_rate": 0.05,
+      "tr_word_share": 0.858,
+      "extraction": {
+        "boxed": 49,
+        "marker": 8,
+        "none": 23
+      },
+      "correct_by_method": {},
+      "stop": {
+        "\nQuestion:": 2,
+        "\nSoru:": 3,
+        "eos(151643)": 71,
+        "length": 4
+      }
+    },
+    "rl|tr_q_tr_t|b_type:kinship": {
+      "questions": 5,
+      "samples": 80,
+      "n_per_question": 16,
+      "accuracy": 0.0,
+      "outcomes": {
+        "correct": 0.0,
+        "wrong": 0.525,
+        "noans_truncated": 0.1,
+        "noans_complete": 0.375
+      },
+      "low_chance": {
+        "questions": 2,
+        "pass@1": 0.0,
+        "pass@2": 0.0,
+        "pass@4": 0.0,
+        "pass@8": 0.0,
+        "pass@16": 0.0
+      },
+      "high_chance": {
+        "questions": 3,
+        "accuracy": 0.0,
+        "chance": 0.0328,
+        "chance_corrected": -0.0346
+      },
+      "mean_tokens": 896.3,
+      "truncated_rate": 0.125,
+      "tr_word_share": 0.8485,
+      "extraction": {
+        "boxed": 28,
+        "marker": 14,
+        "none": 38
+      },
+      "correct_by_method": {},
+      "stop": {
+        "\nSoru:": 5,
+        "eos(151643)": 65,
+        "length": 10
+      }
+    },
+    "rl|tr_q_en_t|arith": {
+      "questions": 50,
+      "samples": 800,
+      "n_per_question": 16,
+      "accuracy": 0.4838,
+      "outcomes": {
+        "correct": 0.4838,
+        "wrong": 0.5,
+        "noans_truncated": 0.0163,
+        "noans_complete": 0.0
+      },
+      "low_chance": {
+        "questions": 50,
+        "pass@1": 0.4838,
+        "pass@2": 0.6793,
+        "pass@4": 0.8271,
+        "pass@8": 0.9197,
+        "pass@16": 0.96
+      },
+      "mean_tokens": 331.5,
+      "truncated_rate": 0.0213,
+      "tr_word_share": 0.094,
+      "extraction": {
+        "boxed": 681,
+        "last_number": 5,
+        "marker": 101,
+        "none": 13
+      },
+      "correct_by_method": {
+        "boxed": 348,
+        "last_number": 1,
+        "marker": 38
+      },
+      "stop": {
+        "\nQuestion:": 4,
+        "eos(151643)": 779,
+        "length": 17
+      }
+    },
+    "rl|tr_q_en_t|b_type": {
+      "questions": 10,
+      "samples": 160,
+      "n_per_question": 16,
+      "accuracy": 0.0,
+      "outcomes": {
+        "correct": 0.0,
+        "wrong": 0.9812,
+        "noans_truncated": 0.0063,
+        "noans_complete": 0.0125
+      },
+      "low_chance": {
+        "questions": 4,
+        "pass@1": 0.0,
+        "pass@2": 0.0,
+        "pass@4": 0.0,
+        "pass@8": 0.0,
+        "pass@16": 0.0
+      },
+      "high_chance": {
+        "questions": 6,
+        "accuracy": 0.0,
+        "chance": 0.0298,
+        "chance_corrected": -0.0311
+      },
+      "mean_tokens": 431.6,
+      "truncated_rate": 0.0187,
+      "tr_word_share": 0.3016,
+      "extraction": {
+        "boxed": 154,
+        "marker": 3,
+        "none": 3
+      },
+      "correct_by_method": {},
+      "stop": {
+        "eos(151643)": 157,
+        "length": 3
+      }
+    },
+    "rl|tr_q_en_t|b_type:evidential": {
+      "questions": 5,
+      "samples": 80,
+      "n_per_question": 16,
+      "accuracy": 0.0,
+      "outcomes": {
+        "correct": 0.0,
+        "wrong": 0.9875,
+        "noans_truncated": 0.0,
+        "noans_complete": 0.0125
+      },
+      "low_chance": {
+        "questions": 2,
+        "pass@1": 0.0,
+        "pass@2": 0.0,
+        "pass@4": 0.0,
+        "pass@8": 0.0,
+        "pass@16": 0.0
+      },
+      "high_chance": {
+        "questions": 3,
+        "accuracy": 0.0,
+        "chance": 0.0268,
+        "chance_corrected": -0.0276
+      },
+      "mean_tokens": 373.8,
+      "truncated_rate": 0.0,
+      "tr_word_share": 0.3069,
+      "extraction": {
+        "boxed": 78,
+        "marker": 1,
+        "none": 1
+      },
+      "correct_by_method": {},
+      "stop": {
+        "eos(151643)": 80
+      }
+    },
+    "rl|tr_q_en_t|b_type:kinship": {
+      "questions": 5,
+      "samples": 80,
+      "n_per_question": 16,
+      "accuracy": 0.0,
+      "outcomes": {
+        "correct": 0.0,
+        "wrong": 0.975,
+        "noans_truncated": 0.0125,
+        "noans_complete": 0.0125
+      },
+      "low_chance": {
+        "questions": 2,
+        "pass@1": 0.0,
+        "pass@2": 0.0,
+        "pass@4": 0.0,
+        "pass@8": 0.0,
+        "pass@16": 0.0
+      },
+      "high_chance": {
+        "questions": 3,
+        "accuracy": 0.0,
+        "chance": 0.0328,
+        "chance_corrected": -0.0346
+      },
+      "mean_tokens": 489.4,
+      "truncated_rate": 0.0375,
+      "tr_word_share": 0.2966,
+      "extraction": {
+        "boxed": 76,
+        "marker": 2,
+        "none": 2
+      },
+      "correct_by_method": {},
+      "stop": {
+        "eos(151643)": 77,
+        "length": 3
+      }
+    }
+  },
+  "passk_curves": {
+    "base|en_q_en_t|arith": {
+      "questions": 50,
+      "items": [
+        "pilot-a-001",
+        "pilot-a-002",
+        "pilot-a-003",
+        "pilot-a-004",
+        "pilot-a-005",
+        "pilot-a-006",
+        "pilot-a-007",
+        "pilot-a-008",
+        "pilot-a-009",
+        "pilot-a-010",
+        "pilot-a-011",
+        "pilot-a-012",
+        "pilot-a-013",
+        "pilot-a-014",
+        "pilot-a-015",
+        "pilot-a-016",
+        "pilot-a-017",
+        "pilot-a-018",
+        "pilot-a-019",
+        "pilot-a-020",
+        "pilot-a-021",
+        "pilot-a-022",
+        "pilot-a-023",
+        "pilot-a-024",
+        "pilot-a-025",
+        "pilot-a-026",
+        "pilot-a-027",
+        "pilot-a-028",
+        "pilot-a-029",
+        "pilot-a-030",
+        "pilot-a-031",
+        "pilot-a-032",
+        "pilot-a-033",
+        "pilot-a-034",
+        "pilot-a-035",
+        "pilot-a-036",
+        "pilot-a-037",
+        "pilot-a-038",
+        "pilot-a-039",
+        "pilot-a-040",
+        "pilot-a-041",
+        "pilot-a-042",
+        "pilot-a-043",
+        "pilot-a-044",
+        "pilot-a-045",
+        "pilot-a-046",
+        "pilot-a-047",
+        "pilot-a-048",
+        "pilot-a-049",
+        "pilot-a-050"
+      ],
+      "curve": {
+        "1": 0.68,
+        "2": 0.8743,
+        "3": 0.9428,
+        "4": 0.9708,
+        "5": 0.984,
+        "6": 0.991,
+        "7": 0.995,
+        "8": 0.9974,
+        "9": 0.9987,
+        "10": 0.9995,
+        "11": 0.9998,
+        "12": 1.0,
+        "13": 1.0,
+        "14": 1.0,
+        "15": 1.0,
+        "16": 1.0
+      }
+    },
+    "base|en_q_en_t_plain|arith": {
+      "questions": 50,
+      "items": [
+        "pilot-a-001",
+        "pilot-a-002",
+        "pilot-a-003",
+        "pilot-a-004",
+        "pilot-a-005",
+        "pilot-a-006",
+        "pilot-a-007",
+        "pilot-a-008",
+        "pilot-a-009",
+        "pilot-a-010",
+        "pilot-a-011",
+        "pilot-a-012",
+        "pilot-a-013",
+        "pilot-a-014",
+        "pilot-a-015",
+        "pilot-a-016",
+        "pilot-a-017",
+        "pilot-a-018",
+        "pilot-a-019",
+        "pilot-a-020",
+        "pilot-a-021",
+        "pilot-a-022",
+        "pilot-a-023",
+        "pilot-a-024",
+        "pilot-a-025",
+        "pilot-a-026",
+        "pilot-a-027",
+        "pilot-a-028",
+        "pilot-a-029",
+        "pilot-a-030",
+        "pilot-a-031",
+        "pilot-a-032",
+        "pilot-a-033",
+        "pilot-a-034",
+        "pilot-a-035",
+        "pilot-a-036",
+        "pilot-a-037",
+        "pilot-a-038",
+        "pilot-a-039",
+        "pilot-a-040",
+        "pilot-a-041",
+        "pilot-a-042",
+        "pilot-a-043",
+        "pilot-a-044",
+        "pilot-a-045",
+        "pilot-a-046",
+        "pilot-a-047",
+        "pilot-a-048",
+        "pilot-a-049",
+        "pilot-a-050"
+      ],
+      "curve": {
+        "1": 0.6775,
+        "2": 0.875,
+        "3": 0.944,
+        "4": 0.9716,
+        "5": 0.9843,
+        "6": 0.9909,
+        "7": 0.9946,
+        "8": 0.9969,
+        "9": 0.9982,
+        "10": 0.9991,
+        "11": 0.9996,
+        "12": 0.9998,
+        "13": 1.0,
+        "14": 1.0,
+        "15": 1.0,
+        "16": 1.0
+      }
+    },
+    "base|tr_q_tr_t|arith": {
+      "questions": 50,
+      "items": [
+        "pilot-a-001",
+        "pilot-a-002",
+        "pilot-a-003",
+        "pilot-a-004",
+        "pilot-a-005",
+        "pilot-a-006",
+        "pilot-a-007",
+        "pilot-a-008",
+        "pilot-a-009",
+        "pilot-a-010",
+        "pilot-a-011",
+        "pilot-a-012",
+        "pilot-a-013",
+        "pilot-a-014",
+        "pilot-a-015",
+        "pilot-a-016",
+        "pilot-a-017",
+        "pilot-a-018",
+        "pilot-a-019",
+        "pilot-a-020",
+        "pilot-a-021",
+        "pilot-a-022",
+        "pilot-a-023",
+        "pilot-a-024",
+        "pilot-a-025",
+        "pilot-a-026",
+        "pilot-a-027",
+        "pilot-a-028",
+        "pilot-a-029",
+        "pilot-a-030",
+        "pilot-a-031",
+        "pilot-a-032",
+        "pilot-a-033",
+        "pilot-a-034",
+        "pilot-a-035",
+        "pilot-a-036",
+        "pilot-a-037",
+        "pilot-a-038",
+        "pilot-a-039",
+        "pilot-a-040",
+        "pilot-a-041",
+        "pilot-a-042",
+        "pilot-a-043",
+        "pilot-a-044",
+        "pilot-a-045",
+        "pilot-a-046",
+        "pilot-a-047",
+        "pilot-a-048",
+        "pilot-a-049",
+        "pilot-a-050"
+      ],
+      "curve": {
+        "1": 0.0437,
+        "2": 0.0848,
+        "3": 0.1234,
+        "4": 0.1594,
+        "5": 0.1932,
+        "6": 0.2246,
+        "7": 0.254,
+        "8": 0.2813,
+        "9": 0.3068,
+        "10": 0.3304,
+        "11": 0.3523,
+        "12": 0.3726,
+        "13": 0.3914,
+        "14": 0.4088,
+        "15": 0.425,
+        "16": 0.44
+      }
+    },
+    "base|tr_q_tr_t|b_type": {
+      "questions": 4,
+      "items": [
+        "pilot-b-e3",
+        "pilot-b-e5",
+        "pilot-b-k1",
+        "pilot-b-k2"
+      ],
+      "curve": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.0,
+        "8": 0.0,
+        "9": 0.0,
+        "10": 0.0,
+        "11": 0.0,
+        "12": 0.0,
+        "13": 0.0,
+        "14": 0.0,
+        "15": 0.0,
+        "16": 0.0
+      }
+    },
+    "base|tr_q_en_t|arith": {
+      "questions": 50,
+      "items": [
+        "pilot-a-001",
+        "pilot-a-002",
+        "pilot-a-003",
+        "pilot-a-004",
+        "pilot-a-005",
+        "pilot-a-006",
+        "pilot-a-007",
+        "pilot-a-008",
+        "pilot-a-009",
+        "pilot-a-010",
+        "pilot-a-011",
+        "pilot-a-012",
+        "pilot-a-013",
+        "pilot-a-014",
+        "pilot-a-015",
+        "pilot-a-016",
+        "pilot-a-017",
+        "pilot-a-018",
+        "pilot-a-019",
+        "pilot-a-020",
+        "pilot-a-021",
+        "pilot-a-022",
+        "pilot-a-023",
+        "pilot-a-024",
+        "pilot-a-025",
+        "pilot-a-026",
+        "pilot-a-027",
+        "pilot-a-028",
+        "pilot-a-029",
+        "pilot-a-030",
+        "pilot-a-031",
+        "pilot-a-032",
+        "pilot-a-033",
+        "pilot-a-034",
+        "pilot-a-035",
+        "pilot-a-036",
+        "pilot-a-037",
+        "pilot-a-038",
+        "pilot-a-039",
+        "pilot-a-040",
+        "pilot-a-041",
+        "pilot-a-042",
+        "pilot-a-043",
+        "pilot-a-044",
+        "pilot-a-045",
+        "pilot-a-046",
+        "pilot-a-047",
+        "pilot-a-048",
+        "pilot-a-049",
+        "pilot-a-050"
+      ],
+      "curve": {
+        "1": 0.0775,
+        "2": 0.1478,
+        "3": 0.2115,
+        "4": 0.2691,
+        "5": 0.3211,
+        "6": 0.3679,
+        "7": 0.41,
+        "8": 0.4478,
+        "9": 0.4817,
+        "10": 0.5122,
+        "11": 0.5395,
+        "12": 0.564,
+        "13": 0.586,
+        "14": 0.6058,
+        "15": 0.6238,
+        "16": 0.64
+      }
+    },
+    "base|tr_q_en_t|b_type": {
+      "questions": 4,
+      "items": [
+        "pilot-b-e3",
+        "pilot-b-e5",
+        "pilot-b-k1",
+        "pilot-b-k2"
+      ],
+      "curve": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.0,
+        "8": 0.0,
+        "9": 0.0,
+        "10": 0.0,
+        "11": 0.0,
+        "12": 0.0,
+        "13": 0.0,
+        "14": 0.0,
+        "15": 0.0,
+        "16": 0.0
+      }
+    },
+    "rl|en_q_en_t|arith": {
+      "questions": 50,
+      "items": [
+        "pilot-a-001",
+        "pilot-a-002",
+        "pilot-a-003",
+        "pilot-a-004",
+        "pilot-a-005",
+        "pilot-a-006",
+        "pilot-a-007",
+        "pilot-a-008",
+        "pilot-a-009",
+        "pilot-a-010",
+        "pilot-a-011",
+        "pilot-a-012",
+        "pilot-a-013",
+        "pilot-a-014",
+        "pilot-a-015",
+        "pilot-a-016",
+        "pilot-a-017",
+        "pilot-a-018",
+        "pilot-a-019",
+        "pilot-a-020",
+        "pilot-a-021",
+        "pilot-a-022",
+        "pilot-a-023",
+        "pilot-a-024",
+        "pilot-a-025",
+        "pilot-a-026",
+        "pilot-a-027",
+        "pilot-a-028",
+        "pilot-a-029",
+        "pilot-a-030",
+        "pilot-a-031",
+        "pilot-a-032",
+        "pilot-a-033",
+        "pilot-a-034",
+        "pilot-a-035",
+        "pilot-a-036",
+        "pilot-a-037",
+        "pilot-a-038",
+        "pilot-a-039",
+        "pilot-a-040",
+        "pilot-a-041",
+        "pilot-a-042",
+        "pilot-a-043",
+        "pilot-a-044",
+        "pilot-a-045",
+        "pilot-a-046",
+        "pilot-a-047",
+        "pilot-a-048",
+        "pilot-a-049",
+        "pilot-a-050"
+      ],
+      "curve": {
+        "1": 0.9675,
+        "2": 0.992,
+        "3": 0.9977,
+        "4": 0.9994,
+        "5": 0.9999,
+        "6": 1.0,
+        "7": 1.0,
+        "8": 1.0,
+        "9": 1.0,
+        "10": 1.0,
+        "11": 1.0,
+        "12": 1.0,
+        "13": 1.0,
+        "14": 1.0,
+        "15": 1.0,
+        "16": 1.0
+      }
+    },
+    "rl|en_q_en_t_plain|arith": {
+      "questions": 50,
+      "items": [
+        "pilot-a-001",
+        "pilot-a-002",
+        "pilot-a-003",
+        "pilot-a-004",
+        "pilot-a-005",
+        "pilot-a-006",
+        "pilot-a-007",
+        "pilot-a-008",
+        "pilot-a-009",
+        "pilot-a-010",
+        "pilot-a-011",
+        "pilot-a-012",
+        "pilot-a-013",
+        "pilot-a-014",
+        "pilot-a-015",
+        "pilot-a-016",
+        "pilot-a-017",
+        "pilot-a-018",
+        "pilot-a-019",
+        "pilot-a-020",
+        "pilot-a-021",
+        "pilot-a-022",
+        "pilot-a-023",
+        "pilot-a-024",
+        "pilot-a-025",
+        "pilot-a-026",
+        "pilot-a-027",
+        "pilot-a-028",
+        "pilot-a-029",
+        "pilot-a-030",
+        "pilot-a-031",
+        "pilot-a-032",
+        "pilot-a-033",
+        "pilot-a-034",
+        "pilot-a-035",
+        "pilot-a-036",
+        "pilot-a-037",
+        "pilot-a-038",
+        "pilot-a-039",
+        "pilot-a-040",
+        "pilot-a-041",
+        "pilot-a-042",
+        "pilot-a-043",
+        "pilot-a-044",
+        "pilot-a-045",
+        "pilot-a-046",
+        "pilot-a-047",
+        "pilot-a-048",
+        "pilot-a-049",
+        "pilot-a-050"
+      ],
+      "curve": {
+        "1": 0.9625,
+        "2": 0.9855,
+        "3": 0.9917,
+        "4": 0.9945,
+        "5": 0.9964,
+        "6": 0.9977,
+        "7": 0.9986,
+        "8": 0.9992,
+        "9": 0.9996,
+        "10": 0.9998,
+        "11": 0.9999,
+        "12": 1.0,
+        "13": 1.0,
+        "14": 1.0,
+        "15": 1.0,
+        "16": 1.0
+      }
+    },
+    "rl|tr_q_tr_t|arith": {
+      "questions": 50,
+      "items": [
+        "pilot-a-001",
+        "pilot-a-002",
+        "pilot-a-003",
+        "pilot-a-004",
+        "pilot-a-005",
+        "pilot-a-006",
+        "pilot-a-007",
+        "pilot-a-008",
+        "pilot-a-009",
+        "pilot-a-010",
+        "pilot-a-011",
+        "pilot-a-012",
+        "pilot-a-013",
+        "pilot-a-014",
+        "pilot-a-015",
+        "pilot-a-016",
+        "pilot-a-017",
+        "pilot-a-018",
+        "pilot-a-019",
+        "pilot-a-020",
+        "pilot-a-021",
+        "pilot-a-022",
+        "pilot-a-023",
+        "pilot-a-024",
+        "pilot-a-025",
+        "pilot-a-026",
+        "pilot-a-027",
+        "pilot-a-028",
+        "pilot-a-029",
+        "pilot-a-030",
+        "pilot-a-031",
+        "pilot-a-032",
+        "pilot-a-033",
+        "pilot-a-034",
+        "pilot-a-035",
+        "pilot-a-036",
+        "pilot-a-037",
+        "pilot-a-038",
+        "pilot-a-039",
+        "pilot-a-040",
+        "pilot-a-041",
+        "pilot-a-042",
+        "pilot-a-043",
+        "pilot-a-044",
+        "pilot-a-045",
+        "pilot-a-046",
+        "pilot-a-047",
+        "pilot-a-048",
+        "pilot-a-049",
+        "pilot-a-050"
+      ],
+      "curve": {
+        "1": 0.1412,
+        "2": 0.2605,
+        "3": 0.3608,
+        "4": 0.445,
+        "5": 0.5153,
+        "6": 0.5741,
+        "7": 0.6231,
+        "8": 0.6639,
+        "9": 0.698,
+        "10": 0.7265,
+        "11": 0.7502,
+        "12": 0.77,
+        "13": 0.7865,
+        "14": 0.8002,
+        "15": 0.8113,
+        "16": 0.82
+      }
+    },
+    "rl|tr_q_tr_t|b_type": {
+      "questions": 4,
+      "items": [
+        "pilot-b-e3",
+        "pilot-b-e5",
+        "pilot-b-k1",
+        "pilot-b-k2"
+      ],
+      "curve": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.0,
+        "8": 0.0,
+        "9": 0.0,
+        "10": 0.0,
+        "11": 0.0,
+        "12": 0.0,
+        "13": 0.0,
+        "14": 0.0,
+        "15": 0.0,
+        "16": 0.0
+      }
+    },
+    "rl|tr_q_en_t|arith": {
+      "questions": 50,
+      "items": [
+        "pilot-a-001",
+        "pilot-a-002",
+        "pilot-a-003",
+        "pilot-a-004",
+        "pilot-a-005",
+        "pilot-a-006",
+        "pilot-a-007",
+        "pilot-a-008",
+        "pilot-a-009",
+        "pilot-a-010",
+        "pilot-a-011",
+        "pilot-a-012",
+        "pilot-a-013",
+        "pilot-a-014",
+        "pilot-a-015",
+        "pilot-a-016",
+        "pilot-a-017",
+        "pilot-a-018",
+        "pilot-a-019",
+        "pilot-a-020",
+        "pilot-a-021",
+        "pilot-a-022",
+        "pilot-a-023",
+        "pilot-a-024",
+        "pilot-a-025",
+        "pilot-a-026",
+        "pilot-a-027",
+        "pilot-a-028",
+        "pilot-a-029",
+        "pilot-a-030",
+        "pilot-a-031",
+        "pilot-a-032",
+        "pilot-a-033",
+        "pilot-a-034",
+        "pilot-a-035",
+        "pilot-a-036",
+        "pilot-a-037",
+        "pilot-a-038",
+        "pilot-a-039",
+        "pilot-a-040",
+        "pilot-a-041",
+        "pilot-a-042",
+        "pilot-a-043",
+        "pilot-a-044",
+        "pilot-a-045",
+        "pilot-a-046",
+        "pilot-a-047",
+        "pilot-a-048",
+        "pilot-a-049",
+        "pilot-a-050"
+      ],
+      "curve": {
+        "1": 0.4838,
+        "2": 0.6793,
+        "3": 0.7732,
+        "4": 0.8271,
+        "5": 0.8622,
+        "6": 0.8871,
+        "7": 0.9056,
+        "8": 0.9197,
+        "9": 0.9305,
+        "10": 0.9389,
+        "11": 0.9454,
+        "12": 0.9504,
+        "13": 0.9541,
+        "14": 0.9568,
+        "15": 0.9587,
+        "16": 0.96
+      }
+    },
+    "rl|tr_q_en_t|b_type": {
+      "questions": 4,
+      "items": [
+        "pilot-b-e3",
+        "pilot-b-e5",
+        "pilot-b-k1",
+        "pilot-b-k2"
+      ],
+      "curve": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.0,
+        "8": 0.0,
+        "9": 0.0,
+        "10": 0.0,
+        "11": 0.0,
+        "12": 0.0,
+        "13": 0.0,
+        "14": 0.0,
+        "15": 0.0,
+        "16": 0.0
+      }
+    }
+  },
+  "timing": {
+    "base": {
+      "pair": "qwen2.5-1.5b",
+      "member": "base",
+      "repo": "Qwen/Qwen2.5-1.5B",
+      "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "template": "abel",
+      "n": 16,
+      "limit": null,
+      "sampling": {
+        "n": 16,
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "max_tokens": 4096,
+        "stop": [
+          "\nQuestion:",
+          "\nSoru:"
+        ]
+      },
+      "engine": {
+        "enforce_eager": false,
+        "gpu_memory_utilization": 0.7,
+        "max_model_len": 4608
+      },
+      "dtype": "bfloat16",
+      "seed": 0,
+      "load_seconds": 64.9,
+      "per_condition": {
+        "en_q_en_t": {
+          "template": "abel-boxed",
+          "prompts": 50,
+          "samples": 800,
+          "generated_tokens": 120583,
+          "seconds": 77.54,
+          "tokens_per_second": 1555.0
+        },
+        "en_q_en_t_plain": {
+          "template": "abel",
+          "prompts": 50,
+          "samples": 800,
+          "generated_tokens": 177657,
+          "seconds": 98.06,
+          "tokens_per_second": 1811.6
+        },
+        "tr_q_tr_t": {
+          "template": "abel-boxed",
+          "prompts": 60,
+          "samples": 960,
+          "generated_tokens": 839448,
+          "seconds": 625.73,
+          "tokens_per_second": 1341.6
+        },
+        "tr_q_en_t": {
+          "template": "abel-boxed",
+          "prompts": 60,
+          "samples": 960,
+          "generated_tokens": 530173,
+          "seconds": 392.0,
+          "tokens_per_second": 1352.5
+        }
+      },
+      "overall": {
+        "generated_tokens": 1667861,
+        "seconds": 1193.33,
+        "tokens_per_second": 1397.7
+      },
+      "gpu_memory_mib": {
+        "baseline_before_load": 273,
+        "peak_device": 6124,
+        "peak_above_baseline": 5851,
+        "total": 8187
+      },
+      "versions": {
+        "python": "3.12.16",
+        "torch": "2.14.0+cu132",
+        "vllm": "0.34.0"
+      },
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+    },
+    "rl": {
+      "pair": "qwen2.5-1.5b",
+      "member": "rl",
+      "repo": "hkust-nlp/Qwen-2.5-1.5B-SimpleRL-Zoo",
+      "revision": "c014edac2e4bbaba644d7af74dc22d4526ec51c9",
+      "template": "abel",
+      "n": 16,
+      "limit": null,
+      "sampling": {
+        "n": 16,
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "max_tokens": 4096,
+        "stop": [
+          "\nQuestion:",
+          "\nSoru:"
+        ]
+      },
+      "engine": {
+        "enforce_eager": false,
+        "gpu_memory_utilization": 0.7,
+        "max_model_len": 4608
+      },
+      "dtype": "bfloat16",
+      "seed": 0,
+      "load_seconds": 42.9,
+      "per_condition": {
+        "en_q_en_t": {
+          "template": "abel-boxed",
+          "prompts": 50,
+          "samples": 800,
+          "generated_tokens": 184101,
+          "seconds": 80.19,
+          "tokens_per_second": 2295.9
+        },
+        "en_q_en_t_plain": {
+          "template": "abel",
+          "prompts": 50,
+          "samples": 800,
+          "generated_tokens": 185836,
+          "seconds": 37.86,
+          "tokens_per_second": 4908.6
+        },
+        "tr_q_tr_t": {
+          "template": "abel-boxed",
+          "prompts": 60,
+          "samples": 960,
+          "generated_tokens": 784816,
+          "seconds": 532.16,
+          "tokens_per_second": 1474.8
+        },
+        "tr_q_en_t": {
+          "template": "abel-boxed",
+          "prompts": 60,
+          "samples": 960,
+          "generated_tokens": 334291,
+          "seconds": 165.06,
+          "tokens_per_second": 2025.3
+        }
+      },
+      "overall": {
+        "generated_tokens": 1489044,
+        "seconds": 815.27,
+        "tokens_per_second": 1826.4
+      },
+      "gpu_memory_mib": {
+        "baseline_before_load": 273,
+        "peak_device": 6144,
+        "peak_above_baseline": 5871,
+        "total": 8187
+      },
+      "versions": {
+        "python": "3.12.16",
+        "torch": "2.14.0+cu132",
+        "vllm": "0.34.0"
+      },
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+    }
+  },
+  "vllm_memory": {
+    "base": {
+      "weights_plus_non_torch_gib": 3.25,
+      "peak_activation_gib": 0.47,
+      "cuda_graph_gib": 0.43,
+      "needed_without_kv_cache_gib": 4.15,
+      "kv_cache_tokens": 45056
+    },
+    "rl": {
+      "weights_plus_non_torch_gib": 3.21,
+      "peak_activation_gib": 0.46,
+      "cuda_graph_gib": 0.43,
+      "needed_without_kv_cache_gib": 4.1,
+      "kv_cache_tokens": 47104
+    }
+  },
+  "boxed_line_check": {
+    "member": "rl",
+    "set": "arith",
+    "conditions": [
+      "en_q_en_t_plain",
+      "en_q_en_t"
+    ],
+    "max_drop_points": 5,
+    "plain": 0.9625,
+    "boxed": 0.9675,
+    "diff_points": 0.5,
+    "flag": false
+  }
+}
