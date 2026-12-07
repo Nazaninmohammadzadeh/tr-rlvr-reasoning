@@ -5,3 +5,12 @@ __pycache__/
 
 # Notebooks
 .ipynb_checkpoints/
+
+# Raw run outputs: samples_scored.jsonl.gz keeps every sample; vLLM logs are long
+results/*/samples_*.jsonl
+results/*/log_*.txt
+results/*/summarize_stdout.txt
+# same for runs with one sub-folder per model pair (e.g. results/2026-12-07_pilot_v2/qwen2.5-0.5b/)
+results/*/*/samples_*.jsonl
+results/*/*/log_*.txt
+results/*/*/summarize_stdout.txt

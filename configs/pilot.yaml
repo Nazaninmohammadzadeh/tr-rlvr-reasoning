@@ -1,0 +1,36 @@
+# PILOT v1 (first run, 2026-12-07). Superseded by configs/pilot_v2.yaml; kept so
+# results/2026-12-07_pilot/ can be reproduced.
+# Phase 1 pilot (PILOT — not used in the paper). Run with src/eval/run_pilot.py,
+# score with src/eval/summarize_pilot.py. See docs in results/2026-12-07_pilot/.
+
+experiment: pilot
+date: 2026-12-07
+out_dir: results/2026-12-07_pilot
+seed: 0  # vLLM sampling seed (data seed is in data/pilot/generate.py)
+
+model_pair: qwen2.5-0.5b  # key in configs/models.yaml; template comes from there
+
+data:
+  arith: data/pilot/arith_v1.jsonl      # 50 TR + parallel EN (v1 data)
+  b_type: data/pilot/b_type_tr_v1.jsonl  # 10 TR only, 2-choice (v1)
+
+# Decision 2026-12-06: template in the question's language; TR question +
+# EN template is an extra analysis.
+conditions:
+  en_q_en_t: {question_lang: en, template_lang: en, sets: [arith]}
+  tr_q_tr_t: {question_lang: tr, template_lang: tr, sets: [arith, b_type]}
+  tr_q_en_t: {question_lang: tr, template_lang: en, sets: [arith, b_type]}
+
+sampling:
+  n: 16
+  temperature: 1.0  # SimpleRL-Zoo eval setting for RL models; same for both members
+  top_p: 0.95
+  max_tokens: 1536
+  # stop strings come from the template (both languages), see src/eval/prompts.py
+
+engine:
+  enforce_eager: false  # compiled + CUDA graphs; greedy outputs differ from eager mode
+  gpu_memory_utilization: 0.7
+  max_model_len: 2048
+
+pass_k: [1, 16]

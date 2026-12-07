@@ -1,0 +1,49 @@
+# PILOT v2 (2026-12-07) — not used in the paper. Replaces configs/pilot.yaml (v1)
+# after the planning-chat decisions of 2026-12-07:
+#   - Turkish results are checked for measurement errors: 4096 tokens, stop
+#     reason recorded, no last-number fallback for truncated outputs.
+#   - Template language is an experimental factor: TR questions run with both
+#     the TR and the EN template.
+#   - Every question gets the final-answer \boxed{} line ("boxed" variant);
+#     en_q_en_t_plain (original template) checks that the line does not hurt
+#     the RL model (report if EN arithmetic pass@1 drops by more than 5 points).
+#   - B-type items have set answers (exact set match).
+# Same settings for every model pair (--pair on the command line).
+
+experiment: pilot_v2
+date: 2026-12-07
+out_dir: results/2026-12-07_pilot_v2/{pair}
+seed: 0  # vLLM sampling seed (data seed is in data/pilot/generate.py)
+
+model_pair: qwen2.5-0.5b  # default; template comes from configs/models.yaml
+
+data:
+  arith: data/pilot/arith.jsonl       # 50 TR + parallel EN (v2: answer never appears in the question)
+  b_type: data/pilot/b_type_tr.jsonl  # 10 TR only, set answers
+
+conditions:
+  en_q_en_t:       {question_lang: en, template_lang: en, variant: boxed, sets: [arith]}
+  en_q_en_t_plain: {question_lang: en, template_lang: en, variant: plain, sets: [arith]}
+  tr_q_tr_t:       {question_lang: tr, template_lang: tr, variant: boxed, sets: [arith, b_type]}
+  tr_q_en_t:       {question_lang: tr, template_lang: en, variant: boxed, sets: [arith, b_type]}
+
+# Reported only if the boxed line costs the RL model more than this on EN arithmetic.
+boxed_line_check: {boxed: en_q_en_t, plain: en_q_en_t_plain, member: rl, set: arith, max_drop_points: 5}
+
+sampling:
+  n: 16
+  temperature: 1.0  # SimpleRL-Zoo eval setting for RL models; same for both members
+  top_p: 0.95
+  max_tokens: 4096
+  # stop strings come from the template (both languages), see src/eval/prompts.py
+
+engine:
+  enforce_eager: false  # compiled + CUDA graphs; greedy outputs differ from eager mode
+  gpu_memory_utilization: 0.7
+  max_model_len: 4608   # prompt (< 400 tokens) + 4096
+
+# pass@k curves are drawn only for items whose chance of a random correct guess
+# is below this; other items report mean accuracy and the chance-corrected
+# score (acc - chance) / (1 - chance).
+chance_threshold: 0.01
+pass_k: [1, 2, 4, 8, 16]

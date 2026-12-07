@@ -16,9 +16,24 @@ pairs:
     rl_training:
       paper: "SimpleRL-Zoo, arXiv 2503.18892"
       algorithm: GRPO (zero RL, no SFT)
-      prompt_template: abel  # paper §2.1 + App. B.3; matches dataset prompts
       data: hkust-nlp/SimpleRL-Zoo-Data/simplelr_abel_level1to4  # "Medium": MATH lv.1-4, 8139 questions
+    # Key into configs/prompt_templates.yaml (EN) and prompt_templates_tr.yaml (TR).
+    prompt_template: abel  # paper App. B.3; matches every training-data row
 
-prompt_templates:
-  # SimpleRL-Zoo "simple" prompt (eval code name: "abel"). Raw text, no chat template.
-  abel: "Question:\n{question}\nAnswer:\nLet's think step by step.\n"
+  # Added 2026-12-07 (pilot v2). Revisions = HF commits on that day; every LFS
+  # file's SHA-256 checked against the Hub metadata after download.
+  qwen2.5-1.5b:
+    base:
+      repo: Qwen/Qwen2.5-1.5B
+      revision: 8faed761d45a263340a0528343f099c05c9a4323
+      stored_dtype: bfloat16  # model.safetensors 3.09 GB
+    rl:
+      repo: hkust-nlp/Qwen-2.5-1.5B-SimpleRL-Zoo
+      revision: c014edac2e4bbaba644d7af74dc22d4526ec51c9
+      stored_dtype: float32  # 2 shards, 7.11 GB
+    run_dtype: bfloat16
+    rl_training:
+      paper: "SimpleRL-Zoo, arXiv 2503.18892"
+      algorithm: GRPO (zero RL, no SFT)
+      data: hkust-nlp/SimpleRL-Zoo-Data/simplelr_abel_level3to5  # "Hard": MATH lv.3-5 (paper App., dataset settings)
+    prompt_template: abel  # paper §3 "Models" and App. B.3: simple prompt for Qwen-2.5-0.5B/1.5B

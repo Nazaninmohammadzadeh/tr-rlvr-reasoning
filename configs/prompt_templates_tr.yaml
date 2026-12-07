@@ -1,0 +1,46 @@
+# Turkish versions of configs/prompt_templates.yaml.
+#
+# Decision 2026-12-06: the template is in the question's language; the structure
+# is identical, only the words are translated. \boxed{}, chat tokens
+# (<|im_start|>, <|im_end|>) and role names (system/user/assistant) are format,
+# not language, so they are kept unchanged.
+#
+# STATUS: DRAFT — to be checked by a native Turkish speaker (see `review` below).
+# Fill {question} with str.replace, never str.format.
+
+templates:
+  abel:
+    text: "Soru:\n{question}\nCevap:\nAdım adım düşünelim.\n"
+    stop: ["\nSoru:"]
+
+  # Decision 2026-12-07 (see the EN file): final-answer line before "Cevap:".
+  abel-boxed:
+    text: "Soru:\n{question}\nSon cevabını \\boxed{} içine yaz.\nCevap:\nAdım adım düşünelim.\n"
+    stop: ["\nSoru:"]
+
+  qwen-boxed:
+    text: "<|im_start|>system\nSen yardımsever bir asistansın.<|im_end|>\n<|im_start|>user\n{question}\nLütfen adım adım akıl yürüt ve nihai cevabını \\boxed{} içine yaz.<|im_end|>\n<|im_start|>assistant\n"
+    stop: ["<|im_end|>"]
+
+# For the native-speaker check: each English phrase, the chosen Turkish, and
+# alternatives that were considered.
+review:
+  reviewer: null      # name of the native speaker
+  reviewed_on: null   # YYYY-MM-DD
+  phrases:
+    - en: "Question:"
+      tr: "Soru:"
+    - en: "Answer:"
+      tr: "Cevap:"
+      alternatives: ["Yanıt:"]
+    - en: "Let's think step by step."
+      tr: "Adım adım düşünelim."
+    - en: "Put your final answer within \\boxed{}."
+      tr: "Son cevabını \\boxed{} içine yaz."  # wording given in the 2026-12-07 decision
+    - en: "You are a helpful assistant."
+      tr: "Sen yardımsever bir asistansın."
+      alternatives: ["Yardımcı bir asistansın."]
+    - en: "Please reason step by step, and put your final answer within \\boxed{}."
+      tr: "Lütfen adım adım akıl yürüt ve nihai cevabını \\boxed{} içine yaz."
+      alternatives:
+        - "Lütfen adım adım düşün ve son cevabını \\boxed{} içine yaz."

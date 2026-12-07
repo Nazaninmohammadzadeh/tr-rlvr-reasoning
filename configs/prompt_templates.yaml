@@ -1,0 +1,43 @@
+# English prompt templates used by SimpleRL-Zoo, copied verbatim.
+#
+# Verified 2026-12-07 against:
+#   1. Training data hkust-nlp/SimpleRL-Zoo-Data: every row of all six splits
+#      (simplelr_{abel,qwen}_{gsm8k_level1,level1to4,level3to5}) uses exactly
+#      one of the two templates below.
+#   2. Training code verl/utils/dataset/rl_dataset.py L143-144 (branch v1): the
+#      chat template is NOT applied; the text below is fed to the model as-is.
+#   3. Eval code examples/simplelr_math_eval/utils.py ("abel", "qwen-boxed").
+#   4. Paper arXiv 2503.18892, App. B.3 + figure "Prompt_Case".
+#
+# Fill {question} with str.replace, never str.format: the braces in \boxed{}
+# break str.format.
+
+templates:
+  abel:
+    paper_name: simple prompt
+    text: "Question:\n{question}\nAnswer:\nLet's think step by step.\n"
+    # Named explicitly in App. B.3 ("weaker instruction-following" models).
+    used_by: [Qwen-2.5-0.5B, Qwen-2.5-1.5B, Llama-3.1-8B, Mistral-v0.1-7B]
+    stop: ["\nQuestion:"]  # base models otherwise go on to write a new question
+    boxed_variant: abel-boxed
+
+  # NOT a SimpleRL-Zoo template. Decision 2026-12-07: every question gets a
+  # final-answer line between the question and "Answer:", so that answers are
+  # extracted from \boxed{} in every condition. Checked against `abel` on the
+  # RL model (EN arithmetic pass@1 must not drop by more than 5 points).
+  abel-boxed:
+    text: "Question:\n{question}\nPut your final answer within \\boxed{}.\nAnswer:\nLet's think step by step.\n"
+    stop: ["\nQuestion:"]
+    based_on: abel
+
+  qwen-boxed:
+    paper_name: complex prompt
+    text: "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n{question}\nPlease reason step by step, and put your final answer within \\boxed{}.<|im_end|>\n<|im_start|>assistant\n"
+    # Not named explicitly: App. B.3 lists all "weaker" models (simple prompt)
+    # and says the others get the complex prompt; Qwen-2.5-7B is not in that list.
+    used_by: [Qwen-2.5-7B]
+    stop: ["<|im_end|>"]
+    boxed_variant: qwen-boxed  # already asks for \boxed{}; no second line
+    # OPEN: the training data contains a literal "\boxed{{}}" (double braces) in
+    # all rows, while the eval code renders "\boxed{}". Decide before using 7B.
+    training_data_literal: "...put your final answer within \\boxed{{}}.<|im_end|>..."
