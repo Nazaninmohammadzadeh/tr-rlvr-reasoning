@@ -36,7 +36,12 @@ templates:
     # Not named explicitly: App. B.3 lists all "weaker" models (simple prompt)
     # and says the others get the complex prompt; Qwen-2.5-7B is not in that list.
     used_by: [Qwen-2.5-7B]
-    stop: ["<|im_end|>"]
+    # Same as the authors' eval (examples/simplelr_math_eval/math_eval.py
+    # L253-295, prompt_type "qwen..."). The model's generation_config EOS is only
+    # 151643 (<|endoftext|>), so without stop_token_ids it writes past <|im_end|>
+    # (skipped in the decoded text) into a made-up next turn.
+    stop: ["</s>", "<|im_end|>", "<|endoftext|>", "assistant", "user", "_end", "_start"]
+    stop_token_ids: [151645, 151643]  # <|im_end|>, <|endoftext|>
     boxed_variant: qwen-boxed  # already asks for \boxed{}; no second line
     # OPEN: the training data contains a literal "\boxed{{}}" (double braces) in
     # all rows, while the eval code renders "\boxed{}". Decide before using 7B.

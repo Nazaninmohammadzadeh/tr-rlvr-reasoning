@@ -25,6 +25,7 @@ import json
 import platform
 import random
 import time
+from importlib.metadata import version
 from pathlib import Path
 
 from src.eval.prompts import load_templates
@@ -68,6 +69,9 @@ def main() -> None:
     parser.add_argument("--tp", type=int, default=2, help="tensor parallel size (Kaggle: 2 x T4)")
     parser.add_argument("--dtype", default="float16", help="T4 has no bfloat16")
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--gpu-memory-utilization", type=float, default=0.9)
+    parser.add_argument("--model-override", nargs=2, metavar=("REPO", "REVISION"),
+                        help="code-path test with a small model (e.g. on the laptop); not a result")
     args = parser.parse_args()
 
     from math_verify import parse, verify
@@ -81,13 +85,14 @@ def main() -> None:
     variants = prompts_by_variant()
     jobs = [(v, q, tmpl.replace("{question}", q["problem"])) for v, tmpl in variants.items() for q in questions]
 
-    repo, rev = MODELS[args.member]
+    repo, rev = args.model_override or MODELS[args.member]
     t0 = time.perf_counter()
     llm = LLM(model=repo, revision=rev, dtype=args.dtype, tensor_parallel_size=args.tp, seed=args.seed,
-              max_model_len=args.max_tokens + 1024, gpu_memory_utilization=0.9)
+              max_model_len=args.max_tokens + 1024, gpu_memory_utilization=args.gpu_memory_utilization)
     load_s = time.perf_counter() - t0
+    spec = load_templates("en")["qwen-boxed"]
     params = SamplingParams(n=args.samples, temperature=1.0, top_p=0.95, max_tokens=args.max_tokens,
-                            stop=load_templates("en")["qwen-boxed"]["stop"])
+                            stop=spec["stop"], stop_token_ids=spec["stop_token_ids"])
     t0 = time.perf_counter()
     results = llm.generate([p for _, _, p in jobs], params)
     gen_s = time.perf_counter() - t0
@@ -109,13 +114,17 @@ def main() -> None:
                 f.write(json.dumps({"variant": variant, "unique_id": q["unique_id"], "level": q["level"],
                                     "sample_idx": idx, "prompt_tokens": len(res.prompt_token_ids),
                                     "n_tokens": len(comp.token_ids), "finish_reason": comp.finish_reason,
+                                    "stop_reason": comp.stop_reason,
                                     "gold": q["answer"], "correct": ok, "text": comp.text}, ensure_ascii=False) + "\n")
             per_q[variant][q["unique_id"]] = sum(scores) / len(scores)
 
     ref = PAPER_MATH500[args.member]
     summary = {"member": args.member, "repo": repo, "revision": rev, "math500": MATH500,
                "n_questions": args.n_questions, "samples": args.samples, "max_tokens": args.max_tokens,
-               "dtype": args.dtype, "seed": args.seed, "paper_math500": ref, "variants": {}}
+               "dtype": args.dtype, "seed": args.seed, "paper_math500": ref,
+               "sampling": {"temperature": 1.0, "top_p": 0.95, "stop": spec["stop"],
+                            "stop_token_ids": spec["stop_token_ids"]},
+               "variants": {}}
     for v in variants:
         scores = list(per_q[v].values())
         lo, hi = bootstrap_ci(scores, args.seed)
@@ -131,6 +140,7 @@ def main() -> None:
     summary["train_minus_eval"] = {"points": round(100 * sum(diff) / len(diff), 1), "ci95": [round(100 * lo, 1), round(100 * hi, 1)]}
     summary["timing"] = {"load_seconds": round(load_s, 1), "generate_seconds": round(gen_s, 1)}
     summary["versions"] = {"python": platform.python_version(), "torch": torch.__version__, "vllm": vllm.__version__,
+                           "math_verify": version("math-verify"), "cuda_runtime": torch.version.cuda,
                            "gpu": [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]}
     (out / f"summary_{args.member}.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
